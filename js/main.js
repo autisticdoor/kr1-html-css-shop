@@ -1,3 +1,72 @@
+// ===============================================================
+// Практическая работа №15: основы JavaScript (объект товара и функции)
+// Объект product создан в js/data.js, поэтому data.js подключён раньше main.js.
+// ===============================================================
+
+console.log('Файл main.js подключён');
+console.log(product);
+console.table(product);
+
+// Возвращает цену строкой: 1490 -> «1 490 ₽».
+function formatPrice(price) {
+  return `${price.toLocaleString('ru-RU')} ₽`;
+}
+
+// Возвращает размер скидки в рублях.
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+// Возвращает цену со скидкой. Использует calculateDiscount,
+// поэтому формула скидки записана только в одном месте.
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+// Возвращает статус товара по свойству isAvailable.
+function getProductStatus(product) {
+  if (product.isAvailable) {
+    return 'В наличии';
+  }
+
+  return 'Нет в наличии';
+}
+
+// Собирает краткое описание товара одной строкой.
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+
+  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+console.log(formatPrice(product.price));
+console.log(calculateDiscount(product.price, product.discountPercent));
+console.log(calculateFinalPrice(product.price, product.discountPercent));
+console.log(getProductStatus(product));
+
+const productSummary = createProductSummary(product);
+console.log(productSummary);
+
+// Выводим результат на страницу. Элементы есть только на главной странице,
+// поэтому перед записью проверяем, что элемент найден.
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+
+if (messageElement) {
+  messageElement.textContent = 'JavaScript подключён корректно.';
+}
+
+if (productOutputElement) {
+  // textContent показывает строку как обычный текст, а не как HTML (безопасно).
+  productOutputElement.textContent = productSummary;
+}
+
+// ===============================================================
+// Остальной код проекта: модальное окно, формы, меню и фильтры
+// ===============================================================
+
 // JavaScript нужен для модального окна, проверки форм и мелких улучшений форм.
 // Основная часть контрольной работы — HTML и CSS.
 
@@ -11,8 +80,8 @@ if (orderDialog) {
   // Получаем все кнопки «Заказать» в карточках товаров.
   const orderButtons = document.querySelectorAll('.product-card__button');
 
-  // Получаем кнопку закрытия модального окна.
-  const closeDialogButton = document.getElementById('close-order-dialog');
+  // Получаем кнопки закрытия модального окна (крестик и «Закрыть»).
+  const closeDialogButtons = orderDialog.querySelectorAll('[data-close-dialog]');
 
   // Скрытое поле и текст, в которые записывается выбранный товар.
   const selectedProductInput = document.getElementById('selected-product');
@@ -32,9 +101,11 @@ if (orderDialog) {
     });
   });
 
-  // Закрываем модальное окно по кнопке «Закрыть».
-  closeDialogButton.addEventListener('click', () => {
-    orderDialog.close();
+  // Закрываем модальное окно по любой кнопке закрытия.
+  closeDialogButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      orderDialog.close();
+    });
   });
 }
 
@@ -105,9 +176,14 @@ function showError(element) {
     field.appendChild(error);
   }
 
+  // Запоминаем подсказку поля (если есть), чтобы вернуть её после исправления.
+  if (element.dataset.hint === undefined) {
+    element.dataset.hint = element.getAttribute('aria-describedby') || '';
+  }
+
   error.textContent = getErrorMessage(element);
   element.setAttribute('aria-invalid', 'true');
-  element.setAttribute('aria-describedby', error.id);
+  element.setAttribute('aria-describedby', (element.dataset.hint + ' ' + error.id).trim());
 }
 
 // Убирает ошибку у поля.
@@ -117,7 +193,13 @@ function clearError(element) {
 
   if (error) error.remove();
   element.removeAttribute('aria-invalid');
-  element.removeAttribute('aria-describedby');
+
+  // Возвращаем исходную подсказку (или убираем атрибут, если её не было).
+  if (element.dataset.hint) {
+    element.setAttribute('aria-describedby', element.dataset.hint);
+  } else {
+    element.removeAttribute('aria-describedby');
+  }
 }
 
 // ---------- Уведомление об успешной отправке ----------
@@ -220,6 +302,40 @@ forms.forEach((form) => {
     // Если форма находится в модальном окне — закрываем его.
     if (orderDialog && orderDialog.contains(form)) {
       orderDialog.close();
+    }
+  });
+});
+
+// ---------- Раскрывающиеся блоки на маленьких экранах (меню и фильтры) ----------
+
+// Кнопка с атрибутом data-toggle управляет блоком, id которого записан в этом атрибуте.
+// data-below — ширина экрана, меньше которой блок сворачивается (в пикселях).
+document.querySelectorAll('[data-toggle]').forEach((button) => {
+  const target = document.getElementById(button.dataset.toggle);
+  const smallScreen = window.matchMedia('(max-width: ' + (Number(button.dataset.below) - 1) + 'px)');
+
+  // Открывает или закрывает блок и сообщает об этом программам чтения с экрана.
+  function setOpen(isOpen) {
+    target.classList.toggle('is-collapsed', !isOpen);
+    button.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  // Кнопка работает только при включённом JS, поэтому класс ставим здесь.
+  document.documentElement.classList.add('js');
+
+  // На маленьком экране блок сначала свёрнут, на большом — всегда открыт.
+  setOpen(!smallScreen.matches);
+  smallScreen.addEventListener('change', () => setOpen(!smallScreen.matches));
+
+  button.addEventListener('click', () => {
+    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Клавиша Esc закрывает меню и возвращает фокус на кнопку.
+  target.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && smallScreen.matches) {
+      setOpen(false);
+      button.focus();
     }
   });
 });

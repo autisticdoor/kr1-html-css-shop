@@ -25,8 +25,8 @@
 
   /* Цвета бейджей */
   --color-badge-hit: #d9381e;
-  --color-badge-new: #168a2f;
-  --color-badge-sale: #d97706;
+  --color-badge-new: #127a28;
+  --color-badge-sale: #b45309;
 
   /* Цвета качества скинов CS2 */
   --color-rarity-restricted: #8847ff;
@@ -769,14 +769,14 @@ button:disabled,
   border-top: 1px solid var(--color-border);
 }
 
+/* Подвал: колонки Grid, число колонок подбирается по ширине экрана */
 .site-footer__inner {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-xl) var(--space-lg);
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
 }
 
 .site-footer__title {
@@ -790,14 +790,77 @@ button:disabled,
   list-style: none;
 }
 
+.site-footer__list li {
+  margin-bottom: var(--space-sm);
+}
+
 .site-footer__text {
-  margin: 0 0 var(--space-xs);
+  margin: 0 0 var(--space-sm);
+}
+
+.site-footer__address {
+  font-style: normal;
+}
+
+.site-footer__button {
+  margin-top: var(--space-sm);
+}
+
+/* Соцсети: ссылки-«таблетки» в строку */
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__social-link {
+  display: inline-block;
+  padding: 6px 12px;
+  text-decoration: none;
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.site-footer__social-link:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Нижняя строка подвала: копирайт, юридические ссылки, оговорка */
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--color-border);
 }
 
 .site-footer__copy {
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 var(--space-lg) var(--space-lg);
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.site-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__disclaimer {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
   color: var(--color-muted);
 }
 
@@ -810,22 +873,171 @@ button:disabled,
 }
 
 /* ===============================
-   12. Простая адаптивность
+   11a. Страницы скинов и текстовые страницы
    =============================== */
 
-@media (max-width: 800px) {
-  .advantages,
-  .products-grid,
-  .products-grid--catalog,
-  .catalog-layout,
-  .page-layout,
-  .product-page,
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Цвет верхней рамки панели покупки — качество скина */
+.buy-panel--restricted { border-top-color: var(--color-rarity-restricted); }
+.buy-panel--classified { border-top-color: var(--color-rarity-classified); }
+.buy-panel--covert { border-top-color: var(--color-rarity-covert); }
+.buy-panel--contraband { border-top-color: var(--color-rarity-contraband); }
 
-  .catalog-filters,
-  .buy-panel {
-    position: static;
+/* Список «Другие скины» */
+.related {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+.related__item {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.related__meta {
+  display: block;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Текстовые страницы: помощь, конфиденциальность, соглашение */
+.text-page {
+  max-width: 760px;
+}
+
+.text-page h2 {
+  margin-top: 0;
+}
+
+/* Вопросы и ответы на элементе <details> */
+.faq__item {
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.faq__question {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.faq__answer {
+  margin-bottom: 0;
+}
+
+/* ===============================
+   13. Доступность (A11y)
+   =============================== */
+
+/* Ссылка пропуска: скрыта вне экрана, появляется при фокусе с клавиатуры */
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-sm) 12px;
+  color: var(--color-white);
+  background-color: #000000;
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: var(--space-md);
+}
+
+/* Текст только для программ чтения с экрана (виден скринридеру, не виден на экране) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Видимый фокус для всех интерактивных элементов */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.site-nav__link:focus-visible,
+.button:focus-visible,
+.order-dialog__close:focus-visible,
+.order-form__input:focus-visible,
+.order-form__textarea:focus-visible,
+.order-form__select:focus-visible,
+.order-form__checkbox:focus-visible,
+.filters-form__input:focus-visible,
+.table-wrapper:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Кнопка-крестик в модальном окне (у <dialog> уже есть позиционирование, поэтому absolute работает) */
+.order-dialog__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-text);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.order-dialog__close:hover {
+  background-color: var(--color-surface-accent);
+}
+
+/* Заголовок окна не заезжает под крестик */
+.order-dialog__title {
+  padding-right: 52px;
+}
+
+/* Пользователям, которые отключили анимацию в системе, плавную прокрутку не включаем */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
+}
+
+/* ===============================
+   14. Учебный блок проверки JavaScript
+   =============================== */
+
+.js-check {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.js-message {
+  margin-top: 0;
+}
+
+.product-output {
+  margin: 0;
+  padding: var(--space-md);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: var(--radius-md);
 }

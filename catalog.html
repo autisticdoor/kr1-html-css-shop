@@ -7,16 +7,23 @@
   <title>Каталог — SkinShop</title>
   <meta name="description" content="Каталог скинов SkinShop для CS2: винтовки, снайперские винтовки, пистолеты и ножи.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
 <body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SkinShop</a>
 
+      <button class="menu-toggle" type="button" data-toggle="site-menu" data-below="768" aria-expanded="true" aria-controls="site-menu">
+        <span class="menu-toggle__icon" aria-hidden="true">☰</span> Меню
+      </button>
+
       <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
+        <ul class="site-nav__list" id="site-menu">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
@@ -30,10 +37,10 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" class="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
+      <span class="breadcrumbs__current" aria-current="page">Каталог</span>
     </nav>
 
     <h1 class="section__title">Каталог скинов CS2</h1>
@@ -42,7 +49,11 @@
       <aside class="catalog-filters" aria-labelledby="filters-title">
         <h2 class="catalog-filters__title" id="filters-title">Фильтры</h2>
 
-        <form class="filters-form" action="#" method="get">
+        <button class="button button--secondary filters-toggle" type="button" data-toggle="filters-form" data-below="1024" aria-expanded="true" aria-controls="filters-form">
+          Показать или скрыть фильтры
+        </button>
+
+        <form class="filters-form" id="filters-form" action="#" method="get">
           <fieldset class="filters-form__group">
             <legend class="filters-form__legend">Категория</legend>
 
@@ -105,11 +116,26 @@
         </form>
       </aside>
 
-      <section class="catalog-products" aria-label="Список товаров">
+      <section class="catalog-products" aria-labelledby="products-title">
+        <h2 class="visually-hidden" id="products-title">Список скинов</h2>
         <div class="products-grid products-grid--catalog">
       <article class="product-card product-card--featured product-card--classified">
         <span class="product-card__badge product-card__badge--hit">Хит</span>
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/ak-47-redline-480.webp 480w,
+                  images/ak-47-redline-640.webp 640w,
+                  images/ak-47-redline-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/ak-47-redline-640.jpg"
+               srcset="images/ak-47-redline-480.jpg 480w,
+                  images/ak-47-redline-640.jpg 640w,
+                  images/ak-47-redline-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин AK-47 | Redline для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Винтовка</p>
         <h3 class="product-card__title"><a href="product.html">AK-47 | Redline</a></h3>
         <p class="product-card__meta">Засекреченное · износ 0.10–0.70</p>
@@ -122,88 +148,186 @@
       </article>
       <article class="product-card product-card--discount product-card--covert">
         <span class="product-card__badge product-card__badge--sale">-21%</span>
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/awp-asiimov-480.webp 480w,
+                  images/awp-asiimov-640.webp 640w,
+                  images/awp-asiimov-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/awp-asiimov-640.jpg"
+               srcset="images/awp-asiimov-480.jpg 480w,
+                  images/awp-asiimov-640.jpg 640w,
+                  images/awp-asiimov-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин AWP | Asiimov для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Снайперская винтовка</p>
-        <h3 class="product-card__title"><a href="product.html">AWP | Asiimov</a></h3>
+        <h3 class="product-card__title"><a href="product-awp-asiimov.html">AWP | Asiimov</a></h3>
         <p class="product-card__meta">Тайное · износ 0.18–1.00</p>
         <p class="product-card__description">Футуристичный бело-оранжевый дизайн с чёрными вставками.</p>
         <p class="product-card__price">1 890 ₽ <span class="product-card__old-price"><s>2 390 ₽</s></span></p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-awp-asiimov.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="AWP | Asiimov">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--contraband">
         <span class="product-card__badge product-card__badge--hit">Хит</span>
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/m4a4-howl-480.webp 480w,
+                  images/m4a4-howl-640.webp 640w,
+                  images/m4a4-howl-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/m4a4-howl-640.jpg"
+               srcset="images/m4a4-howl-480.jpg 480w,
+                  images/m4a4-howl-640.jpg 640w,
+                  images/m4a4-howl-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин M4A4 | Howl для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Винтовка</p>
-        <h3 class="product-card__title"><a href="product.html">M4A4 | Howl</a></h3>
+        <h3 class="product-card__title"><a href="product-m4a4-howl.html">M4A4 | Howl</a></h3>
         <p class="product-card__meta">Контрабанда · износ 0.00–0.40</p>
         <p class="product-card__description">Контрабандный скин с пылающей волчьей головой: убран из выпадения.</p>
         <p class="product-card__price">14 990 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-m4a4-howl.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="M4A4 | Howl">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--covert">
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/usp-s-kill-confirmed-480.webp 480w,
+                  images/usp-s-kill-confirmed-640.webp 640w,
+                  images/usp-s-kill-confirmed-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/usp-s-kill-confirmed-640.jpg"
+               srcset="images/usp-s-kill-confirmed-480.jpg 480w,
+                  images/usp-s-kill-confirmed-640.jpg 640w,
+                  images/usp-s-kill-confirmed-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин USP-S | Kill Confirmed для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Пистолет</p>
-        <h3 class="product-card__title"><a href="product.html">USP-S | Kill Confirmed</a></h3>
+        <h3 class="product-card__title"><a href="product-usp-s-kill-confirmed.html">USP-S | Kill Confirmed</a></h3>
         <p class="product-card__meta">Тайное · износ 0.00–1.00</p>
         <p class="product-card__description">Тёмный скин с изображением черепа.</p>
         <p class="product-card__price">1 990 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-usp-s-kill-confirmed.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="USP-S | Kill Confirmed">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--restricted">
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/desert-eagle-blaze-480.webp 480w,
+                  images/desert-eagle-blaze-640.webp 640w,
+                  images/desert-eagle-blaze-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/desert-eagle-blaze-640.jpg"
+               srcset="images/desert-eagle-blaze-480.jpg 480w,
+                  images/desert-eagle-blaze-640.jpg 640w,
+                  images/desert-eagle-blaze-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин Desert Eagle | Blaze для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Пистолет</p>
-        <h3 class="product-card__title"><a href="product.html">Desert Eagle | Blaze</a></h3>
+        <h3 class="product-card__title"><a href="product-desert-eagle-blaze.html">Desert Eagle | Blaze</a></h3>
         <p class="product-card__meta">Запрещённое · износ 0.00–0.08</p>
         <p class="product-card__description">Градиент от жёлтого к красному — «пламя» на корпусе.</p>
         <p class="product-card__price">3 490 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-desert-eagle-blaze.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="Desert Eagle | Blaze">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--restricted">
         <span class="product-card__badge product-card__badge--new">Новинка</span>
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/glock-18-fade-480.webp 480w,
+                  images/glock-18-fade-640.webp 640w,
+                  images/glock-18-fade-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/glock-18-fade-640.jpg"
+               srcset="images/glock-18-fade-480.jpg 480w,
+                  images/glock-18-fade-640.jpg 640w,
+                  images/glock-18-fade-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин Glock-18 | Fade для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Пистолет</p>
-        <h3 class="product-card__title"><a href="product.html">Glock-18 | Fade</a></h3>
+        <h3 class="product-card__title"><a href="product-glock-18-fade.html">Glock-18 | Fade</a></h3>
         <p class="product-card__meta">Запрещённое · износ 0.00–0.08</p>
         <p class="product-card__description">Радужный градиент от жёлтого к розовому и фиолетовому.</p>
         <p class="product-card__price">4 990 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-glock-18-fade.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="Glock-18 | Fade">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--covert">
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/karambit-doppler-480.webp 480w,
+                  images/karambit-doppler-640.webp 640w,
+                  images/karambit-doppler-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/karambit-doppler-640.jpg"
+               srcset="images/karambit-doppler-480.jpg 480w,
+                  images/karambit-doppler-640.jpg 640w,
+                  images/karambit-doppler-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин ★ Karambit | Doppler для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Нож</p>
-        <h3 class="product-card__title"><a href="product.html">★ Karambit | Doppler</a></h3>
+        <h3 class="product-card__title"><a href="product-karambit-doppler.html">★ Karambit | Doppler</a></h3>
         <p class="product-card__meta">Тайное · износ 0.00–0.08</p>
         <p class="product-card__description">Керамбит с переливающимся узором; есть фазы Phase 1–4, Ruby, Sapphire, Black Pearl.</p>
         <p class="product-card__price">24 990 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-karambit-doppler.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="★ Karambit | Doppler">Заказать</button>
         </div>
       </article>
       <article class="product-card product-card--covert">
-        <div class="product-card__image">Изображение скина</div>
+        <picture class="product-card__picture">
+          <source type="image/webp"
+                  srcset="images/awp-dragon-lore-480.webp 480w,
+                  images/awp-dragon-lore-640.webp 640w,
+                  images/awp-dragon-lore-960.webp 960w"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw">
+          <img class="product-card__image"
+               src="images/awp-dragon-lore-640.jpg"
+               srcset="images/awp-dragon-lore-480.jpg 480w,
+                  images/awp-dragon-lore-640.jpg 640w,
+                  images/awp-dragon-lore-960.jpg 960w"
+               sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
+               alt="Скин AWP | Dragon Lore для CS2 (иллюстрация)"
+               width="640" height="480" loading="lazy">
+        </picture>
         <p class="product-card__category">Снайперская винтовка</p>
-        <h3 class="product-card__title"><a href="product.html">AWP | Dragon Lore</a></h3>
+        <h3 class="product-card__title"><a href="product-awp-dragon-lore.html">AWP | Dragon Lore</a></h3>
         <p class="product-card__meta">Тайное · износ 0.00–0.70</p>
         <p class="product-card__description">Золотой дракон, обвивающий ствол снайперской винтовки.</p>
         <p class="product-card__price">39 990 ₽</p>
         <div class="product-card__actions">
-          <a class="button button--secondary" href="product.html">Подробнее</a>
+          <a class="button button--secondary" href="product-awp-dragon-lore.html">Подробнее</a>
           <button class="button button--primary product-card__button" type="button" data-product="AWP | Dragon Lore">Заказать</button>
         </div>
       </article>
@@ -215,33 +339,76 @@
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <section>
+      <section class="site-footer__brand">
         <h2 class="site-footer__title">SkinShop</h2>
-        <p class="site-footer__text">Магазин игровых скинов.</p>
-        <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+        <p class="site-footer__text">Магазин скинов для Counter-Strike 2. Винтовки, пистолеты и ножи: выдача в инвентарь Steam в течение 15 минут после оплаты.</p>
+        <ul class="site-footer__social" aria-label="Мы в социальных сетях">
+          <li><a class="site-footer__social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a class="site-footer__social-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+          <li><a class="site-footer__social-link" href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          <li><a class="site-footer__social-link" href="https://steamcommunity.com/" target="_blank" rel="noopener noreferrer">Steam</a></li>
+        </ul>
       </section>
 
-      <nav aria-label="Ссылки на разделы">
-        <h2 class="site-footer__title">Разделы</h2>
+      <nav aria-labelledby="footer-shop-title">
+        <h2 class="site-footer__title" id="footer-shop-title">Магазин</h2>
         <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог скинов</a></li>
+          <li><a href="order.html">Оставить заявку</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
-          <li><a href="index.html#popular">Популярные товары</a></li>
           <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-skins-title">
+        <h2 class="site-footer__title" id="footer-skins-title">Популярные скины</h2>
+        <ul class="site-footer__list">
+          <li><a href="product.html">AK-47 | Redline</a></li>
+          <li><a href="product-awp-asiimov.html">AWP | Asiimov</a></li>
+          <li><a href="product-m4a4-howl.html">M4A4 | Howl</a></li>
+          <li><a href="product-glock-18-fade.html">Glock-18 | Fade</a></li>
+          <li><a href="product-karambit-doppler.html">★ Karambit | Doppler</a></li>
+          <li><a href="product-awp-dragon-lore.html">AWP | Dragon Lore</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-help-title">
+        <h2 class="site-footer__title" id="footer-help-title">Покупателям</h2>
+        <ul class="site-footer__list">
+          <li><a href="help.html#how">Как купить</a></li>
+          <li><a href="help.html#payment">Способы оплаты</a></li>
+          <li><a href="help.html#delivery">Получение скина</a></li>
+          <li><a href="help.html#refund">Возврат</a></li>
+          <li><a href="help.html#faq">Вопросы и ответы</a></li>
         </ul>
       </nav>
 
       <section>
         <h2 class="site-footer__title">Связь</h2>
-        <p class="site-footer__text">E-mail: <a href="mailto:support@skinshop.example">support@skinshop.example</a></p>
-        <p class="site-footer__text">Телефон: +7 (900) 000-00-00</p>
+        <address class="site-footer__address">
+          <p class="site-footer__text">E-mail: <a href="mailto:support@skinshop.example">support@skinshop.example</a></p>
+          <p class="site-footer__text">Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          <p class="site-footer__text">Ежедневно, 10:00–22:00 (МСК)</p>
+        </address>
+        <a class="button button--secondary site-footer__button" href="contacts.html">Написать нам</a>
       </section>
     </div>
-    <p class="site-footer__copy">&copy; 2026 SkinShop. Учебный проект.</p>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">&copy; 2026 SkinShop. Все права защищены.</p>
+      <ul class="site-footer__legal-links">
+        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        <li><a href="terms.html">Пользовательское соглашение</a></li>
+      </ul>
+      <p class="site-footer__disclaimer">SkinShop — независимый магазин и не связан с Valve Corporation. Counter-Strike, CS2 и названия скинов — товарные знаки Valve Corporation. Оплата в рублях, цены указаны с учётом всех комиссий.</p>
+    </div>
   </footer>
 
   <a class="button button--primary top-button" href="#top">↑ Наверх</a>
 
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <button class="order-dialog__close" type="button" aria-label="Закрыть окно заявки" data-close-dialog><span aria-hidden="true">×</span></button>
     <h2 class="order-dialog__title" id="order-dialog-title">Быстрая заявка</h2>
     <p>Выбранный товар: <strong id="order-dialog-product">не выбран</strong></p>
 
@@ -249,16 +416,16 @@
       <input id="selected-product" name="selected-product" type="hidden">
       <div class="order-form__field">
         <label class="order-form__label" for="modal-name">Имя</label>
-        <input class="order-form__input" id="modal-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" required>
+        <input class="order-form__input" id="modal-name" name="name" type="text" autocomplete="name" placeholder="Введите ваше имя" minlength="2" required>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="modal-email">E-mail</label>
-        <input class="order-form__input" id="modal-email" name="email" type="email" placeholder="example@mail.ru" required>
+        <input class="order-form__input" id="modal-email" name="email" type="email" autocomplete="email" placeholder="example@mail.ru" required>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="modal-phone">Телефон</label>
-        <input class="order-form__input" id="modal-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
-        <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+        <input class="order-form__input" id="modal-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="modal-phone-hint" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+        <small class="order-form__hint" id="modal-phone-hint">Формат: +7 (900) 000-00-00</small>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="modal-topic">Тема заявки</label>
@@ -279,7 +446,7 @@
       </div>
 
       <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+        <button class="button button--secondary" type="button" data-close-dialog>Закрыть</button>
         <button class="button button--primary" type="submit">Отправить заявку</button>
       </div>
     </form>
