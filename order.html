@@ -7,16 +7,23 @@
   <title>Оформление заявки — SkinShop</title>
   <meta name="description" content="Форма заявки на покупку скина для CS2 в магазине SkinShop.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 
 <body id="top">
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">SkinShop</a>
 
+      <button class="menu-toggle" type="button" data-toggle="site-menu" data-below="768" aria-expanded="true" aria-controls="site-menu">
+        <span class="menu-toggle__icon" aria-hidden="true">☰</span> Меню
+      </button>
+
       <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
+        <ul class="site-nav__list" id="site-menu">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
@@ -30,29 +37,29 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" class="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Оформление заявки</span>
+      <span class="breadcrumbs__current" aria-current="page">Оформление заявки</span>
     </nav>
 
     <h1 class="section__title">Оформление заявки</h1>
 
     <div class="page-layout">
       <section>
-        <form class="order-form" id="page-order-form" action="#" method="post" novalidate data-success="page-success">
+        <form class="order-form order-form--grid" id="page-order-form" action="#" method="post" novalidate data-success="page-success">
       <div class="order-form__field">
         <label class="order-form__label" for="order-name">Имя</label>
-        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" required>
+        <input class="order-form__input" id="order-name" name="name" type="text" autocomplete="name" placeholder="Введите ваше имя" minlength="2" required>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="order-email">E-mail</label>
-        <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" required>
+        <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" placeholder="example@mail.ru" required>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="order-phone">Телефон</label>
-        <input class="order-form__input" id="order-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
-        <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="order-phone-hint" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+        <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
       </div>
       <div class="order-form__field">
         <label class="order-form__label" for="order-topic">Тема заявки</label>
@@ -77,16 +84,16 @@
           <option value="AWP | Dragon Lore" data-price="39 990 ₽">AWP | Dragon Lore</option>
         </select>
       </div>
-            <div class="order-form__field">
+            <div class="order-form__field order-form__field--wide">
         <label class="order-form__label" for="order-trade-url">Ссылка для обмена в Steam (необязательно)</label>
-        <input class="order-form__input" id="order-trade-url" name="trade-url" type="url" placeholder="https://steamcommunity.com/tradeoffer/new/?partner=…&amp;token=…" pattern="https://steamcommunity\.com/tradeoffer/new/\?partner=\d+&amp;token=[\w\-]+" data-error="Ссылка должна выглядеть так: https://steamcommunity.com/tradeoffer/new/?partner=123&amp;token=abc">
-        <small class="order-form__hint">Нужна, чтобы отправить скин обменом. Если оставить поле пустым, мы уточним её при связи.</small>
+        <input class="order-form__input" id="order-trade-url" name="trade-url" type="url" aria-describedby="order-trade-url-hint" placeholder="https://steamcommunity.com/tradeoffer/new/?partner=…&amp;token=…" pattern="https://steamcommunity\.com/tradeoffer/new/\?partner=\d+&amp;token=[\w\-]+" data-error="Ссылка должна выглядеть так: https://steamcommunity.com/tradeoffer/new/?partner=123&amp;token=abc">
+        <small class="order-form__hint" id="order-trade-url-hint">Нужна, чтобы отправить скин обменом. Если оставить поле пустым, мы уточним её при связи.</small>
       </div>
-      <div class="order-form__field">
+      <div class="order-form__field order-form__field--wide">
         <label class="order-form__label" for="order-comment">Комментарий</label>
         <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Напишите, что нужно уточнить"></textarea>
       </div>
-      <div class="order-form__field order-form__field--checkbox">
+      <div class="order-form__field order-form__field--checkbox order-form__field--wide">
         <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
         <label class="order-form__label order-form__label--inline" for="order-agreement">Я согласен на обработку персональных данных</label>
       </div>
@@ -110,28 +117,70 @@
 
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
-      <section>
+      <section class="site-footer__brand">
         <h2 class="site-footer__title">SkinShop</h2>
-        <p class="site-footer__text">Магазин игровых скинов.</p>
-        <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+        <p class="site-footer__text">Магазин скинов для Counter-Strike 2. Винтовки, пистолеты и ножи: выдача в инвентарь Steam в течение 15 минут после оплаты.</p>
+        <ul class="site-footer__social" aria-label="Мы в социальных сетях">
+          <li><a class="site-footer__social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a class="site-footer__social-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+          <li><a class="site-footer__social-link" href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          <li><a class="site-footer__social-link" href="https://steamcommunity.com/" target="_blank" rel="noopener noreferrer">Steam</a></li>
+        </ul>
       </section>
 
-      <nav aria-label="Ссылки на разделы">
-        <h2 class="site-footer__title">Разделы</h2>
+      <nav aria-labelledby="footer-shop-title">
+        <h2 class="site-footer__title" id="footer-shop-title">Магазин</h2>
         <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог скинов</a></li>
+          <li><a href="order.html">Оставить заявку</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
-          <li><a href="index.html#popular">Популярные товары</a></li>
           <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-skins-title">
+        <h2 class="site-footer__title" id="footer-skins-title">Популярные скины</h2>
+        <ul class="site-footer__list">
+          <li><a href="product.html">AK-47 | Redline</a></li>
+          <li><a href="product-awp-asiimov.html">AWP | Asiimov</a></li>
+          <li><a href="product-m4a4-howl.html">M4A4 | Howl</a></li>
+          <li><a href="product-glock-18-fade.html">Glock-18 | Fade</a></li>
+          <li><a href="product-karambit-doppler.html">★ Karambit | Doppler</a></li>
+          <li><a href="product-awp-dragon-lore.html">AWP | Dragon Lore</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-help-title">
+        <h2 class="site-footer__title" id="footer-help-title">Покупателям</h2>
+        <ul class="site-footer__list">
+          <li><a href="help.html#how">Как купить</a></li>
+          <li><a href="help.html#payment">Способы оплаты</a></li>
+          <li><a href="help.html#delivery">Получение скина</a></li>
+          <li><a href="help.html#refund">Возврат</a></li>
+          <li><a href="help.html#faq">Вопросы и ответы</a></li>
         </ul>
       </nav>
 
       <section>
         <h2 class="site-footer__title">Связь</h2>
-        <p class="site-footer__text">E-mail: <a href="mailto:support@skinshop.example">support@skinshop.example</a></p>
-        <p class="site-footer__text">Телефон: +7 (900) 000-00-00</p>
+        <address class="site-footer__address">
+          <p class="site-footer__text">E-mail: <a href="mailto:support@skinshop.example">support@skinshop.example</a></p>
+          <p class="site-footer__text">Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          <p class="site-footer__text">Ежедневно, 10:00–22:00 (МСК)</p>
+        </address>
+        <a class="button button--secondary site-footer__button" href="contacts.html">Написать нам</a>
       </section>
     </div>
-    <p class="site-footer__copy">&copy; 2026 SkinShop. Учебный проект.</p>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">&copy; 2026 SkinShop. Все права защищены.</p>
+      <ul class="site-footer__legal-links">
+        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        <li><a href="terms.html">Пользовательское соглашение</a></li>
+      </ul>
+      <p class="site-footer__disclaimer">SkinShop — независимый магазин и не связан с Valve Corporation. Counter-Strike, CS2 и названия скинов — товарные знаки Valve Corporation. Оплата в рублях, цены указаны с учётом всех комиссий.</p>
+    </div>
   </footer>
 
   <a class="button button--primary top-button" href="#top">↑ Наверх</a>

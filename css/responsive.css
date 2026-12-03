@@ -1,0 +1,712 @@
+/*
+  Адаптивные стили для контрольной работы №3.
+  Подход: Mobile First.
+  Базовые стили рассчитаны на мобильный экран.
+  Расширения добавляются через min-width медиазапросы.
+  Файл подключается ПОСЛЕ style.css, поэтому может переопределять его правила.
+*/
+
+/* ===============================
+   1. Базовые правила
+   =============================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Страховка от горизонтального скролла (ошибки раскладки всё равно исправляем) */
+body {
+  overflow-x: hidden;
+}
+
+:root {
+  /* Ширина контейнера на больших экранах */
+  --container-width: 1200px;
+}
+
+/* ===============================
+   2. Контейнеры и секции
+   =============================== */
+
+main {
+  width: 100%;
+  max-width: var(--container-width);
+  padding: var(--space-md);
+}
+
+.section {
+  margin-bottom: clamp(24px, 5vw, 48px);
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Крупные заголовки подстраиваются под ширину экрана */
+.section__title {
+  font-size: clamp(24px, 5vw, 32px);
+}
+
+/* Кнопки и ссылки удобно нажимать пальцем */
+.button {
+  min-height: 44px;
+  padding-block: 10px;
+  text-align: center;
+}
+
+/* ===============================
+   3. Шапка и навигация (Flexbox + Grid)
+   =============================== */
+
+/* На телефоне шапка не закреплена: она высокая и закрывала бы контент */
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  padding: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.site-header__logo {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+/* На мобильном экране пункты меню идут в две колонки */
+.site-nav__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.site-nav__link {
+  display: block;
+  padding: 12px var(--space-md);
+  text-align: left;
+  background-color: var(--color-surface-accent);
+}
+
+@media (min-width: 768px) {
+  /* На планшете и компьютере шапка закреплена сверху */
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .site-header__inner {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  /* Меню перестраивается в строку, пункты переносятся при нехватке места */
+  .site-nav__list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .site-nav__link {
+    padding: var(--space-sm) 10px;
+    background-color: transparent;
+  }
+
+  .site-nav__link--active {
+    background-color: var(--color-surface-accent);
+  }
+
+  main {
+    padding: var(--space-lg);
+  }
+}
+
+/* ===============================
+   4. Hero-блок (Grid)
+   =============================== */
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-md);
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.hero__title {
+  font-size: clamp(28px, 7vw, 52px);
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+.hero__text {
+  margin: 0;
+}
+
+.hero__actions {
+  flex-direction: column;
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-sm);
+}
+
+.hero__spotlight-name {
+  font-size: clamp(20px, 5vw, 24px);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: var(--space-xl);
+  }
+
+  .hero__actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Две колонки: текст и карточка «Скин дня» */
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+/* ===============================
+   5. Преимущества и блоки страниц (Grid)
+   =============================== */
+
+.advantages {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .advantages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Страница «контент + боковая колонка» (заявка, контакты) */
+.page-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .page-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* ===============================
+   6. Сетка карточек товаров (Grid)
+   =============================== */
+
+.products-grid,
+.products-grid--catalog {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+/* Изображение карточки: одинаковые пропорции, без искажения */
+.product-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 640px) {
+  .products-grid,
+  .products-grid--catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Главная: три карточки в ряд */
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* В каталоге рядом с карточками стоит фильтр, поэтому пока две колонки */
+  .products-grid--catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid--catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   7. Каталог и фильтры
+   =============================== */
+
+/* Телефон: фильтр над товарами, одна колонка */
+.catalog-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "filters"
+    "products";
+}
+
+.catalog-filters {
+  position: static;
+  padding: var(--space-md);
+}
+
+/* Группы фильтров располагаются в сетке и сами подстраиваются под ширину */
+.filters-form {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.filters-form > .button {
+  grid-column: 1 / -1;
+}
+
+.filters-form__label {
+  padding-block: var(--space-xs);
+}
+
+.filters-form__input {
+  min-height: 44px;
+}
+
+@media (min-width: 1024px) {
+  /* Компьютер: фильтр слева, товары справа */
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 96px;
+  }
+
+  .filters-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===============================
+   8. Страница товара
+   =============================== */
+
+.product-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Панель покупки на телефоне идёт сразу после текста, без sticky */
+.buy-panel {
+  position: static;
+  padding: var(--space-md);
+}
+
+.product__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.product__title {
+  font-size: clamp(26px, 6vw, 36px);
+}
+
+@media (min-width: 1024px) {
+  .product-page {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .buy-panel {
+    position: sticky;
+    top: 96px;
+    padding: var(--space-lg);
+  }
+}
+
+/* ===============================
+   9. Таблицы
+   =============================== */
+
+/* Оболочка даёт горизонтальную прокрутку, а не ломает ширину страницы */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  min-width: 520px;
+}
+
+.data-table__head-cell,
+.data-table__row-head,
+.data-table__cell {
+  padding: 10px 12px;
+}
+
+/* ===============================
+   10. Формы
+   =============================== */
+
+.order-form--grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.order-form__field {
+  margin-bottom: 0;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  min-height: 44px;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Чекбокс удобно нажимать на телефоне */
+.order-form__checkbox {
+  width: 20px;
+  height: 20px;
+}
+
+.order-form__actions {
+  flex-direction: column;
+  margin-top: var(--space-md);
+}
+
+.order-form__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .order-form--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form--grid .order-form__field--wide,
+  .order-form--grid .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+  }
+
+  .order-form__actions .button {
+    width: auto;
+  }
+}
+
+/* ===============================
+   11. Модальное окно и уведомление
+   =============================== */
+
+.order-dialog {
+  width: min(100% - 24px, 560px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: var(--space-md);
+}
+
+.order-dialog .order-form__actions {
+  flex-direction: column-reverse;
+}
+
+@media (min-width: 640px) {
+  .order-dialog {
+    padding: var(--space-lg);
+  }
+
+  .order-dialog .order-form__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.success-message {
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: var(--space-md);
+  max-width: none;
+}
+
+@media (min-width: 640px) {
+  .success-message {
+    right: auto;
+    left: var(--space-lg);
+    max-width: 360px;
+  }
+}
+
+/* ===============================
+   12. Подвал и кнопка «Наверх»
+   =============================== */
+
+/* Телефон: колонки подвала друг под другом */
+.site-footer__inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.site-footer__bottom {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-md);
+}
+
+/* Длинный e-mail переносится, а не растягивает страницу */
+.site-footer__text {
+  overflow-wrap: anywhere;
+}
+
+/* Ссылки в подвале удобно нажимать пальцем */
+.site-footer__list a,
+.site-footer__legal-links a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.top-button {
+  right: var(--space-md);
+  bottom: var(--space-md);
+  padding: 10px 14px;
+}
+
+@media (min-width: 640px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .site-footer__bottom {
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+  }
+
+  .top-button {
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Компьютер: пять колонок, у первой (о магазине) — больше места */
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+  }
+
+  .site-footer__brand {
+    grid-column: auto;
+  }
+}
+
+/* ===============================
+   13. Мобильное меню и сворачиваемый фильтр
+   =============================== */
+
+/* Без JavaScript кнопок нет, меню и фильтр показаны полностью */
+.menu-toggle,
+.filters-toggle {
+  display: none;
+}
+
+/* Класс .js ставится скриптом: кнопки появляются только на маленьком экране */
+.js .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.js .filters-toggle {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-md);
+}
+
+.site-nav__list.is-collapsed,
+.filters-form.is-collapsed {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .js .menu-toggle {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .js .filters-toggle {
+    display: none;
+  }
+}
+
+/* ===============================
+   14. Таблицы-карточки (телефон)
+   =============================== */
+
+/* Телефон: каждая строка таблицы превращается в карточку, подпись берётся из data-label */
+.data-table--cards {
+  min-width: 0;
+}
+
+.data-table--cards thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.data-table--cards tr {
+  display: block;
+  margin-bottom: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.data-table--cards th,
+.data-table--cards td {
+  display: block;
+  border: 0;
+}
+
+.data-table--cards .data-table__row-head {
+  font-size: 15px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table--cards td::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Планшет и компьютер: обычная таблица */
+@media (min-width: 640px) {
+  .data-table--cards {
+    min-width: 520px;
+  }
+
+  .data-table--cards thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .data-table--cards tr {
+    display: table-row;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+
+  .data-table--cards th,
+  .data-table--cards td {
+    display: table-cell;
+    border: 1px solid var(--color-border);
+  }
+
+  .data-table--cards .data-table__row-head {
+    font-size: inherit;
+  }
+
+  .data-table--cards td::before {
+    content: none;
+  }
+}
+
+/* picture ведёт себя как блок, чтобы не было лишнего отступа под картинкой */
+.product-card__picture {
+  display: block;
+}
