@@ -15,3 +15,13 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+
+# Node.js и сборка
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# Кэш инструментов
+.eslintcache
