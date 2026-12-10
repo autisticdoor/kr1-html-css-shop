@@ -210,7 +210,7 @@ export default function CheckoutPage() {
           </dl>
 
           <p className="success-card__note">
-            Статус заказа можно менять в истории — это демонстрация полного цикла покупки.
+            Статус заказа и историю покупок можно отслеживать в личном кабинете.
           </p>
 
           <div className="success-card__actions">

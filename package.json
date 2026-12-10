@@ -1,9 +1,9 @@
-﻿{
+{
   "name": "skinshop-react",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "SkinShop — учебный магазин скинов CS2 на React с корзиной, сравнением и трейд-ап калькулятором",
+  "description": "SkinShop — магазин скинов CS2 на React с корзиной, сравнением и трейд-ап калькулятором",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -90,13 +90,13 @@ export default function OrderSummary({ editablePromo = false, title = 'Итог�
               </div>
             </form>
           )}
-          <p className="promo__hint">Демо-промокоды: SKIN10, STEAM15, FIRST500</p>
+          <p className="promo__hint">Промокоды: SKIN10, STEAM15, FIRST500</p>
         </div>
       ) : null}
 
       <p className="summary__note">
-        Цены пересчитываются по фиксированному курсу. Оплата и передача скина в этом проекте
-        демонстрационные.
+        Цены указаны с учётом всех комиссий и пересчитываются по фиксированному курсу.
+        Передача скина выполняется после подтверждения оплаты.
       </p>
 
       {children ? <div className="summary__actions">{children}</div> : null}
