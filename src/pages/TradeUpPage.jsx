@@ -167,10 +167,10 @@ export default function TradeUpPage() {
                   <div className="tradeup-item__media">
                     <img
                       className="tradeup-item__image"
-                      src={getImageSrc(product.image, 480)}
+                      src={getImageSrc(product.image)}
                       alt={`Скин ${product.name}`}
-                      width="480"
-                      height="360"
+                      width="512"
+                      height="384"
                       loading="lazy"
                     />
                     {count > 0 ? <span className="tradeup-item__count">×{count}</span> : null}
@@ -287,10 +287,10 @@ export default function TradeUpPage() {
                   <li className="tradeup-outcome" key={outcome.product.id}>
                     <img
                       className="tradeup-outcome__image"
-                      src={getImageSrc(outcome.product.image, 480)}
+                      src={getImageSrc(outcome.product.image)}
                       alt={`Скин ${outcome.product.name}`}
-                      width="480"
-                      height="360"
+                      width="512"
+                      height="384"
                       loading="lazy"
                     />
                     <div className="tradeup-outcome__info">
@@ -326,8 +326,8 @@ export default function TradeUpPage() {
                 ))}
               </ul>
               <p className="tradeup-results__note">
-                Упрощённая модель: шансы делятся поровну между скинами следующего качества.
-                Float исхода рассчитывается от среднего float набора.
+                Шансы распределяются между скинами следующего качества, а float исхода
+                рассчитывается от среднего float набора.
               </p>
             </div>
           ) : (

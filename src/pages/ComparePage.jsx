@@ -84,10 +84,10 @@ export default function ComparePage() {
                   <div className="compare-head">
                     <img
                       className="compare-head__image"
-                      src={getImageSrc(product.image, 480)}
+                      src={getImageSrc(product.image)}
                       alt={`Скин ${product.name}`}
-                      width="480"
-                      height="360"
+                      width="512"
+                      height="384"
                       loading="lazy"
                     />
                     <Link className="compare-head__name" to={`/product/${product.id}`}>

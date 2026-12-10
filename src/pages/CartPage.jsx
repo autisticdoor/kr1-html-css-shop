@@ -72,10 +72,10 @@ export default function CartPage() {
                 <Link className="cart-item__image-link" to={`/product/${item.product.id}`}>
                   <img
                     className="cart-item__image"
-                    src={getImageSrc(item.product.image, 480)}
+                    src={getImageSrc(item.product.image)}
                     alt={`Скин ${item.product.name}`}
-                    width="480"
-                    height="360"
+                    width="512"
+                    height="384"
                     loading="lazy"
                   />
                 </Link>

@@ -22,23 +22,15 @@ export default function ProductCard({ product }) {
           to={`/product/${product.id}`}
           aria-label={`Открыть страницу ${product.name}`}
         >
-          <picture>
-            <source
-              type="image/webp"
-              srcSet={`${getImageSrc(product.image, 480).replace('.jpg', '.webp')} 480w, ${getImageSrc(product.image, 640).replace('.jpg', '.webp')} 640w, ${getImageSrc(product.image, 960).replace('.jpg', '.webp')} 960w`}
-              sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 260px"
-            />
-            <img
-              className="product-card__image"
-              src={getImageSrc(product.image, 640)}
-              srcSet={`${getImageSrc(product.image, 480)} 480w, ${getImageSrc(product.image, 640)} 640w, ${getImageSrc(product.image, 960)} 960w`}
-              sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 260px"
-              alt={`Скин ${product.name} для CS2 (иллюстрация)`}
-              width="640"
-              height="480"
-              loading="lazy"
-            />
-          </picture>
+          <img
+            className="product-card__image"
+            src={getImageSrc(product.image)}
+            alt={`Скин ${product.name} для CS2`}
+            width="512"
+            height="384"
+            loading="lazy"
+            decoding="async"
+          />
         </Link>
 
         {product.badge ? (

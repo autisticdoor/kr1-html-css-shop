@@ -44,8 +44,8 @@ export default function OrdersPage() {
         <p className="page-head__eyebrow">Личный кабинет</p>
         <h1 className="page-head__title">История заказов</h1>
         <p className="page-head__text">
-          Все заказы сохраняются в браузере. Статусы можно переключать вручную, чтобы пройти
-          весь путь: оплата → передача в Steam.
+          Все ваши заказы собраны здесь. Статус обновляется по мере обработки заказа:
+          оплата → передача в Steam.
         </p>
       </header>
 
@@ -87,10 +87,10 @@ export default function OrdersPage() {
                   <li className="order-card__item" key={`${item.productId}-${item.wearId}`}>
                     <img
                       className="order-card__image"
-                      src={getImageSrc(item.image, 480)}
+                      src={getImageSrc(item.image)}
                       alt={`Скин ${item.name}`}
-                      width="480"
-                      height="360"
+                      width="512"
+                      height="384"
                       loading="lazy"
                     />
                     <div className="order-card__item-info">
@@ -175,8 +175,7 @@ export default function OrdersPage() {
 
       <p className="orders__note">
         <Icon name="info" size={16} />
-        Статусы переключаются кнопками в карточке заказа — это демонстрация, а не реальная
-        оплата.
+        Статус заказа обновляется после подтверждения оплаты и передачи скина в Steam.
       </p>
     </div>
   )

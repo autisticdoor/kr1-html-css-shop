@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import Icon from '../components/Icon'
 import ProductCard from '../components/ProductCard'
 import RarityBadge from '../components/RarityBadge'
@@ -46,8 +47,20 @@ const steps = [
 
 export default function HomePage() {
   const { formatPrice } = useSettings()
+  const location = useLocation()
   const spotlight = PRODUCTS[0]
   const spotlightWear = getDefaultWear(spotlight)
+
+  useEffect(() => {
+    const hashQuery = window.location.hash.split('?')[1] ?? ''
+    const section = new URLSearchParams(location.search || hashQuery).get('section')
+    if (!section) return undefined
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(section)
+      if (target) window.scrollTo({ top: target.offsetTop - 92, behavior: 'instant' })
+    }, 80)
+    return () => window.clearTimeout(timer)
+  }, [location])
 
   return (
     <div className="home">
@@ -92,21 +105,12 @@ export default function HomePage() {
         <aside className="hero__spotlight" aria-label="Скин дня">
           <div className="hero__spotlight-glow" aria-hidden="true" />
           <div className="hero__spotlight-image">
-            <picture>
-              <source
-                type="image/webp"
-                srcSet={`${getImageSrc(spotlight.image, 640).replace('.jpg', '.webp')} 640w, ${getImageSrc(spotlight.image, 960).replace('.jpg', '.webp')} 960w`}
-                sizes="(max-width: 900px) 80vw, 420px"
-              />
-              <img
-                src={getImageSrc(spotlight.image, 960)}
-                srcSet={`${getImageSrc(spotlight.image, 640)} 640w, ${getImageSrc(spotlight.image, 960)} 960w`}
-                sizes="(max-width: 900px) 80vw, 420px"
-                alt={`Скин ${spotlight.name} для CS2 (иллюстрация)`}
-                width="960"
-                height="720"
-              />
-            </picture>
+            <img
+              src={getImageSrc(spotlight.image)}
+              alt={`Скин ${spotlight.name} для CS2`}
+              width="512"
+              height="384"
+            />
           </div>
           <span className="hero__spotlight-label">Скин дня</span>
           <h2 className="hero__spotlight-title">{spotlight.name}</h2>
@@ -127,7 +131,7 @@ export default function HomePage() {
         </aside>
       </section>
 
-      <section className="section" aria-labelledby="features-title">
+      <section className="section" id="advantages" aria-labelledby="features-title">
         <div className="section__head">
           <div>
             <p className="section__eyebrow">Возможности</p>
@@ -136,8 +140,8 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="section__subtitle">
-            Проект переведён на React: состояние хранится в контексте, а корзина, избранное и
-            заказы — в localStorage.
+            Корзина, избранное и настройки сохраняются между визитами, а фильтры работают
+            без перезагрузки страницы.
           </p>
         </div>
         <div className="feature-grid">

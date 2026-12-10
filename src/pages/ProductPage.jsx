@@ -97,22 +97,13 @@ export default function ProductPage() {
       <div className="product-layout">
         <div className="product__gallery">
           <div className="product__image-wrap">
-            <picture>
-              <source
-                type="image/webp"
-                srcSet={`${getImageSrc(product.image, 640).replace('.jpg', '.webp')} 640w, ${getImageSrc(product.image, 960).replace('.jpg', '.webp')} 960w`}
-                sizes="(max-width: 900px) 92vw, 560px"
-              />
-              <img
-                className="product__image"
-                src={getImageSrc(product.image, 960)}
-                srcSet={`${getImageSrc(product.image, 640)} 640w, ${getImageSrc(product.image, 960)} 960w`}
-                sizes="(max-width: 900px) 92vw, 560px"
-                alt={`Скин ${product.name} для CS2 (иллюстрация)`}
-                width="960"
-                height="720"
-              />
-            </picture>
+            <img
+              className="product__image"
+              src={getImageSrc(product.image)}
+              alt={`Скин ${product.name} для CS2`}
+              width="512"
+              height="384"
+            />
             {product.badge ? (
               <span className={`product-card__badge product-card__badge--${product.badgeType}`}>
                 {product.badge}

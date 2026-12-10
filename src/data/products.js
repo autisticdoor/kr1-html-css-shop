@@ -238,4 +238,4 @@ export const getNextRarity = (id) => {
   return rarity?.next ? getRarity(rarity.next) : null
 }
 
-export const getImageSrc = (image, size = 640) => `images/${image}-${size}.jpg`
+export const getImageSrc = (image) => `images/skins/${image}.png`
